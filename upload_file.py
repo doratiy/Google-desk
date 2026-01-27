@@ -1,28 +1,15 @@
-from auth import auth
-import os
 from googleapiclient.http import MediaFileUpload
 
 
-def upload(python_folder_id, name_file, mime_type):
-    service = auth()
-    names = [name_file]
-    ext = [mime_type]
-    files = list(zip(names, ext))
-
-
-    for file_name, mime_type in files:
-        if not os.path.exists(file_name):
-            print(f"Файл {file_name} не найден локально!")
-            continue
-
+def upload(python_folder_id, name_file, mime_type, service):
         media = MediaFileUpload(
-            file_name,
+            name_file,
             mimetype=mime_type,
             resumable=True
         )
 
         file_metadata = {
-            'name': file_name,
+            'name': name_file,
             'mimeType': mime_type,
             'parents': [python_folder_id]
         }
@@ -34,6 +21,4 @@ def upload(python_folder_id, name_file, mime_type):
         ).execute()
 
         file_id = r.get("id")
-
-        print(f"Загружен: {file_name}, ID: {file_id}")
         return file_id

@@ -1,8 +1,4 @@
-from auth import auth
-
-
-def create_folder(name_main_folder, name_files_folder):
-    service = auth()
+def create_folder(name_main_folder, name_files_folder, service):
     file_metadata = {
         'name': name_main_folder,
         'mimeType': 'application/vnd.google-apps.folder',

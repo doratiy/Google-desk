@@ -1,8 +1,4 @@
-from auth import auth
-
-
-def get_links(file_id):
-    service = auth()
+def get_links(file_id, service):
     params = {
         "role": "Writer",
         "type": "anyone"
